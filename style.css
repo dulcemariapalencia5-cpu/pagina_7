@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Roboto:wght@300&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+}
+
+
+.pantalla-grid {
+    display: grid;
+    
+    grid-template-columns: 200px 1fr 250px;
+    /* Definimos las filas */
+    grid-template-rows: 80px 450px 300px 60px;
+    gap: 15px;
+    padding: 15px;
+    height: 100vh;
+   
+    grid-template-areas: 
+        "header  header  header"
+        "nav     banner  banner"
+        "nav     prods   oferta"
+        "footer  footer  footer";
+}
+
+
+.header-grid { 
+    grid-area: header; 
+    background: #d90429; 
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    position: sticky;
+}
+.header-grid h1 span {
+     font-weight: 300;
+      font-size: 1rem;
+       margin-left: 10px;
+        position: sticky;
+    }
+
+.nav-grid { 
+    grid-area: nav; 
+    background: #00b4d8; /* Azul Eléctrico */
+    padding: 20px;
+    position: sticky;
+}
+.nav-grid ul {
+     list-style: none;
+     }
+.nav-grid li {
+     margin-bottom: 25px;
+     }
+.nav-grid a {
+     color: white; 
+     text-decoration: none; 
+     font-size: 1.1rem;
+     
+     display: block;
+    }
+
+.banner-principal { 
+    grid-area: banner; 
+    background: #ef233c; 
+    position: relative;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+}
+.banner-principal img { 
+    position: absolute; right: 0; top: 0; 
+    height: 100%; width: 50%; object-fit: cover; 
+    opacity: 0.7;
+}
+
+.productos-cuadros { 
+    grid-area: prods; 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.prod-item { 
+    background: #f8f9fa; 
+    border: 2px solid #00b4d8; 
+    text-align: center;
+    padding: 10px;
+}
+.prod-item img {
+     width: 100%;
+     
+     height: 180px; 
+     object-fit: cover;
+     }
+
+.oferta-lateral { 
+    grid-area: oferta; 
+    background: #ffb703; /* Amarillo para resaltar oferta */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+.descuento { 
+    font-size: 3rem;
+     font-weight: bold;
+      color: #d90429;
+     }
+.oferta-lateral button { 
+    margin-top: 15px; 
+    padding: 10px 20px; 
+    background: #000; 
+    color: #fff; 
+    border: none; 
+    cursor: pointer;
+}
+
+.footer-grid { 
+    grid-area: footer; 
+    background: #2b2d42; 
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+
+@media (max-width: 800px) {
+    .pantalla-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "header"
+            "nav"
+            "banner"
+            "prods"
+            "oferta"
+            "footer";
+        height: auto;
+    }
+}
